@@ -4,11 +4,11 @@ function getComputerChoice() {
     let pickedNumber = Math.round(Math.random() * (3.4 - 0.5) + 0.5);
     
     if (pickedNumber == 1) {
-        return "Rock";
+        return "rock";
     } else if (pickedNumber == 2) {
-        return "Paper";
+        return "paper";
     } else {
-        return "Scissors";
+        return "scissors";
     }
 }
 
@@ -18,15 +18,31 @@ console.log(getComputerChoice());
 function getHumanChoice() {
     let humanMove = prompt("Rock, paper or scissors? What's your move?");
 
-    if (humanMove.toLowerCase() == "rock".toLowerCase()
-        || humanMove.toLowerCase() == "paper".toLowerCase()
-        || humanMove.toLowerCase() == "scissors".toLowerCase()) {
-            alert("yay!");
+    switch (humanMove.toLowerCase()) {
+        case "rock":
+            return humanMove = "rock";
+        case "paper":
+            return humanMove = "paper";
+        case "scissors":
+            return humanMove = "scissors";
+        default:
+            alert("That's not a valid move!");
     }
-    else {
-        alert("That's not a valid move!");
-        getHumanChoice();
-    }
+
+    // if (humanMove.toLowerCase() == "rock".toLowerCase()
+    //     || humanMove.toLowerCase() == "paper".toLowerCase()
+    //     || humanMove.toLowerCase() == "scissors".toLowerCase()) {
+    //         alert("yay!");
+    // }
+    // else {
+    //     alert("That's not a valid move!");
+    //     getHumanChoice();
+    // }
 }
 
-getHumanChoice();
+console.log(getHumanChoice());
+
+// Declaring scoring variables
+let computerScore = 0;
+let humanScore = 0;
+
