@@ -1,5 +1,4 @@
-// logic to get the computer to randomly pick from "rock", "paper" or "scissors".
-// I wonder if I should be using Math.round() instead of Math.float() but it's probably fine
+// 🚩 logic to get the computer to randomly pick from "rock", "paper" or "scissors"
 function getComputerChoice() {
     let pickedNumber = Math.round(Math.random() * (3.4 - 0.5) + 0.5);
     
@@ -11,10 +10,10 @@ function getComputerChoice() {
         return "scissors";
     }
 }
+let computerChoice = getComputerChoice(); // Going to be used as a parameter of playRound()
+console.log(computerChoice);
 
-// User move input logic
-console.log(getComputerChoice());
-
+// 🚩 Human user move input logic
 function getHumanChoice() {
     let humanMove = prompt("Rock, paper or scissors? What's your move?");
 
@@ -28,21 +27,61 @@ function getHumanChoice() {
         default:
             alert("That's not a valid move!");
     }
-
-    // if (humanMove.toLowerCase() == "rock".toLowerCase()
-    //     || humanMove.toLowerCase() == "paper".toLowerCase()
-    //     || humanMove.toLowerCase() == "scissors".toLowerCase()) {
-    //         alert("yay!");
-    // }
-    // else {
-    //     alert("That's not a valid move!");
-    //     getHumanChoice();
-    // }
 }
+let humanChoice = getHumanChoice(); // Going to be used as a parameter of playRound()
+console.log(humanChoice);
 
-console.log(getHumanChoice());
-
-// Declaring scoring variables
+// 🚩 Declaring scoring variables
 let computerScore = 0;
 let humanScore = 0;
+
+// 🚩Play a single round and who wins logic
+function playRound(computerChoice, humanChoice) { // These parameters could be named anything. Just named em' this way for better understanding
+    function rockScissors() {
+        if (computerChoice == "rock") {
+            console.log("You lose! Rock beats scissors!");
+            console.log(`Computer score: ${computerScore + 1}`);
+        }
+        else if (humanChoice == "rock") {
+            console.log("You win!");
+            console.log(`Your score: ${humanScore + 1}`);
+        }
+    }
+
+        function rockPaper() {
+        if (computerChoice == "paper") {
+            console.log("You lose! Paper beats rock!");
+            console.log(`Computer score: ${computerScore + 1}`);
+        }
+        else if (humanChoice == "paper") {
+            console.log("You win!");
+            console.log(`Your score: ${humanScore + 1}`);
+        }
+    }
+
+        function scissorsPaper() {
+        if (computerChoice == "scissors") {
+            console.log("You lose! Scissors beats paper!");
+            console.log(`Computer score: ${computerScore + 1}`);
+        }
+        else if (humanChoice == "scissors") {
+            console.log("You win!");
+            console.log(`Your score: ${humanScore + 1}`);
+        }
+    }
+
+
+    if ((computerChoice == "rock" || humanChoice == "rock") &&
+        (computerChoice == "scissors" || humanChoice == "scissors")) {rockScissors();}
+        
+    else if ((computerChoice == "rock" || humanChoice == "rock") &&
+        (computerChoice == "paper" || humanChoice == "paper")) {rockPaper();}
+        
+    else if ((computerChoice == "scissors" || humanChoice == "scissors") &&
+        (computerChoice == "paper" || humanChoice == "paper")) {scissorsPaper();}
+
+    else if (computerChoice == humanChoice) {console.log("Draw!");}
+}
+
+playRound(computerChoice, humanChoice);
 
