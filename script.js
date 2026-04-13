@@ -46,12 +46,9 @@ function playGame() {
     let roundNum = 0;
     do { // Round repeating logic
         i += 1;
-        console.log("---------------")
-        console.log(`--- Round ${roundNum += 1} ---`);
-        console.log("---------------")
+        console.log(`---------------\n--- Round ${roundNum += 1} ---\n---------------`);
     playRound(getComputerChoice(), getHumanChoice()); // The function call
-    console.log(`Computer pick was ${computerValue}`);
-    console.log(`Your pick was ${humanValue}`);
+    console.log(`Computer pick was ${computerValue}\nYour pick was ${humanValue}`);
     } while (i <= 5) // 5 Rounds!
 
     if (computerScore > humanScore) {
