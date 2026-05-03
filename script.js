@@ -1,43 +1,45 @@
-// 🚩 logic to get the computer to randomly pick from "rock", "paper" or "scissors"
+// logic to get the computer to randomly pick from "rock", "paper" or "scissors"
+let computerValue;
+
 function getComputerChoice() {
     let pickedNumber = Math.round(Math.random() * (3.4 - 0.5) + 0.5);
     
-    if (pickedNumber == 1) {
-        computerValue = "rock";
-        return computerValue;
-    } else if (pickedNumber == 2) {
-        computerValue = "paper";
-        return computerValue;
-    } else {
-        computerValue = "scissors";
-        return computerValue;
+    switch (pickedNumber) {
+        case 1:
+            return computerValue = "rock";
+        case 2:
+            return computerValue = "paper";
+        case 3:
+            return computerValue = "scissors";
     }
 }
-let computerValue;
 
-// 🚩 Human user move input logic
-function getHumanChoice() {
-    let humanMove = prompt("Rock, paper or scissors? What's your move?");
 
-    switch (humanMove.toLowerCase()) {
-        case "rock":
-            humanValue = "rock";
-            return humanValue;
-        case "paper":
-            humanValue = "paper";
-            return humanValue;
-        case "scissors":
-            humanValue = "scissors";
-            return humanValue;
-        default:
-            alert("That's not a valid move!");
-    }
-}
+
+// Human picking logic. querySelectorAll put the button into some sort of array.
+// I'm using the forEach method to return the text content from that array.
+const btnRef = document.querySelectorAll("button");
 let humanValue;
 
-// 🚩 Declaring scoring variables
+function getHumanChoice() {
+    if (roundHasStarted == true) {
+        btnRef.forEach(item => {
+            item.addEventListener("click", () => {
+                return humanValue = item.textContent});
+        });
+    } else {
+        btnRef.forEach(item => {
+            item.removeEventListener("click");
+        });
+    }
+}
+
+
+
 let computerScore = 0;
 let humanScore = 0;
+
+
 
 // 🚩 Entire game start and end function
 function playGame() {
