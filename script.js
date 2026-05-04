@@ -16,22 +16,18 @@ function getComputerChoice() {
 
 
 
-// Human picking logic. querySelectorAll put the button into some sort of array.
-// I'm using the forEach method to return the text content from that array.
+// querySelectorAll puts all the buttons into some sort of array. (Hence the forEach to target em' individually).
+// When the button is clicked, the promise is resolved and we can return the
+// handy expression for the resolution.
 const btnRef = document.querySelectorAll("button");
 let humanValue;
 
 function getHumanChoice() {
-    if (roundHasStarted == true) {
-        btnRef.forEach(item => {
-            item.addEventListener("click", () => {
-                return humanValue = item.textContent});
-        });
-    } else {
-        btnRef.forEach(item => {
-            item.removeEventListener("click");
-        });
-    }
+    return new Promise(resolve => {
+        btnRef.forEach(item => {item.addEventListener("click", () =>
+            {resolve(humanValue = item.textContent)}
+        )})
+    })
 }
 
 
@@ -40,72 +36,69 @@ let computerScore = 0;
 let humanScore = 0;
 
 
+// await in the argument of playRound ensures that getHumanChoice is resolved,
+// (a button was clicked), before moving to the next loop.
+async function playGame() {
 
-// 🚩 Entire game start and end function
-function playGame() {
-
-    let i = 1;
-    let roundNum = 0;
-    do { // Round repeating logic
-        i += 1;
-        console.log(`---------------\n--- Round ${roundNum += 1} ---\n---------------`);
-    playRound(getComputerChoice(), getHumanChoice()); // The function call
-    console.log(`Computer pick was ${computerValue}\nYour pick was ${humanValue}`);
-    } while (i <= 5) // 5 Rounds!
+    for(let i = 1; i <= 5; i++) {
+        playRound(getComputerChoice(), await getHumanChoice());
+    }
 
     if (computerScore > humanScore) {
     console.log("You've been defeated by the computer 😭!");
-} else if (computerScore < humanScore) {
-    console.log("Epic victory, you beat the computer 🏆!")
-} else if (computerScore == humanScore) {
-    console.log("An unimaginable draw! how could this be!? 🤯")
+    } else if (computerScore < humanScore) {
+    console.log("Epic victory, you beat the computer 🏆!");
+    } else if (computerScore == humanScore) {
+    console.log("An unimaginable draw! how could this be!? 🤯");
+    }
 }
 
-// 🚩Play a single round and who wins logic
-function playRound(computerChoice, humanChoice) { // These parameters could be named anything. Just named em' this way for better understanding
-    function rockScissors() {
-        if (computerChoice == "rock") {
-            console.log("You lose! Rock beats scissors!");
-            console.log(`Computer score: ${computerScore += 1}`);
-        }
-        else if (humanChoice == "rock") {
-            console.log("You win!");
-            console.log(`Your score: ${humanScore += 1}`);
-        }
-    }
-        function rockPaper() {
-        if (computerChoice == "paper") {
-            console.log("You lose! Paper beats rock!");
-            console.log(`Computer score: ${computerScore += 1}`);
-        }
-        else if (humanChoice == "paper") {
-            console.log("You win!");
-            console.log(`Your score: ${humanScore += 1}`);
-        }
-    }
-        function scissorsPaper() {
-        if (computerChoice == "scissors") {
-            console.log("You lose! Scissors beats paper!");
-            console.log(`Computer score: ${computerScore += 1}`);
-        }
-        else if (humanChoice == "scissors") {
-            console.log("You win!");
-            console.log(`Your score: ${humanScore += 1}!`);
-        }
-    }
 
 
-    if ((computerChoice == "rock" || humanChoice == "rock") &&
-        (computerChoice == "scissors" || humanChoice == "scissors")) {rockScissors();}
-        
-    else if ((computerChoice == "rock" || humanChoice == "rock") &&
-        (computerChoice == "paper" || humanChoice == "paper")) {rockPaper();}
-        
-    else if ((computerChoice == "scissors" || humanChoice == "scissors") &&
-        (computerChoice == "paper" || humanChoice == "paper")) {scissorsPaper();}
+function playRound(compChoicePara, humChoicePara) {
+    if ((compChoicePara == "rock" || humChoicePara == "rock") &&
+        (compChoicePara == "scissors" || humChoicePara == "scissors")) {
 
-    else if (computerChoice == humanChoice) {console.log("Draw!");}
-}
+            switch (compChoicePara) {
+                case "rock":
+                    console.log("You lose! Rock beats scissors!");
+                    console.log(`Computer score: ${computerScore += 1}`);
+                    break;
+                default:
+                    console.log("You win!");
+                    console.log(`Your score: ${humanScore += 1}`);
+                    break;
+            }
+
+    } else if ((compChoicePara == "rock" || humChoicePara == "rock") &&
+        (compChoicePara == "paper" || humChoicePara == "paper")) {
+
+            switch (compChoicePara) {
+                case "paper":
+                    console.log("You lose! Paper beats rock!");
+                    console.log(`Computer score: ${computerScore += 1}`)
+                    break;
+                default:
+                    console.log("You win!");
+                    console.log(`Your score: ${humanScore += 1}`);
+                    break;
+            }
+
+    } else if ((compChoicePara == "scissors" || humChoicePara == "scissors") &&
+        (compChoicePara == "paper" || humChoicePara == "paper")) {
+
+            switch (compChoicePara) {
+                case "scissors":
+                    console.log("You lose! Scissors beats paper!");
+                    console.log(`Computer score: ${computerScore += 1}`);
+                    break;
+                default:
+                    console.log("You win!");
+                    console.log(`Your score: ${humanScore += 1}`);
+                    break;
+            }
+
+    } else if (compChoicePara === humChoicePara) {console.log("Draw!")}
 }
 
 playGame();
