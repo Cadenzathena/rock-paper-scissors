@@ -35,6 +35,19 @@ function getHumanChoice() {
 let computerScore = 0;
 let humanScore = 0;
 
+const box3Ref = document.querySelector("#box3");
+const scoreTallyRef = document.createElement("p");
+scoreTallyRef.textContent = "Make your Pick!";
+box3Ref.insertBefore(scoreTallyRef, box3Ref.children[1]);
+
+const yourScoreRef = document.querySelector(".your-score-ref");
+const compScoreRef = document.querySelector(".comp-score-ref");
+
+function scoreTally() {
+    yourScoreRef.textContent = `Your score: ${humanScore}`;
+    compScoreRef.textContent = `Computer score: ${computerScore}`;
+}
+
 
 // await in the argument of playRound ensures that getHumanChoice is resolved,
 // (a button was clicked), before moving to the next loop.
@@ -42,14 +55,20 @@ async function playGame() {
 
     for(let i = 1; i <= 5; i++) {
         playRound(getComputerChoice(), await getHumanChoice());
+        scoreTally();
     }
 
     if (computerScore > humanScore) {
-    console.log("You've been defeated by the computer 😭!");
+    console.log("You've been defeated by the computer! 😭");
+    scoreTallyRef.textContent = "You've been defeated by the computer! 😭";
+
     } else if (computerScore < humanScore) {
-    console.log("Epic victory, you beat the computer 🏆!");
+    console.log("Epic victory, you beat the computer! 🏆");
+    scoreTallyRef.textContent = "Epic victory, you beat the computer! 🏆";
+
     } else if (computerScore == humanScore) {
     console.log("An unimaginable draw! how could this be!? 🤯");
+    scoreTallyRef.textContent = "An unimaginable draw! how could this be!? 🤯";
     }
 }
 
